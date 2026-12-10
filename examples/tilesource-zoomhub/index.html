@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-80JNSCRENY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-80JNSCRENY');
+    </script>
+    <!-- End Google tag -->
+
+    <link rel="shortcut icon" type="image/png" href="/images/logo16.png">
+    <title>ZoomHub (formerly zoom.it) Tile Source | OpenSeadragon</title>
+
+    <link rel='stylesheet' 
+          type='text/css'
+          media='screen'
+          href='/css/style.css'/>
+
+    <script src="/openseadragon/openseadragon.min.js"></script>
+</head>
+
+<body>
+    <a href="https://github.com/openseadragon/openseadragon"><img 
+       style="position: absolute; top: 0; right: 0; border: 0;" 
+       src="/images/forkme_right_darkblue_121621.png" 
+       alt="Fork me on GitHub" /></a>
+    <div id="container">
+        <div class="download">
+            <a href="https://github.com/openseadragon/openseadragon/releases/download/v6.1.1/openseadragon-bin-6.1.1.zip">
+                <img border="0" width="90" src="/images/zip.png"></a>
+            <a href="https://github.com/openseadragon/openseadragon/releases/download/v6.1.1/openseadragon-bin-6.1.1.tar.gz">
+                <img border="0" width="90" src="/images/tar.png"></a>
+        </div>
+        <img class="logo" src="/images/logo.png">
+        <h1>
+            <a href="/">OpenSeadragon</a><span class="version">
+                6.1.1
+            </span>
+            <span class="tagline">
+            </span>
+        </h1>
+
+        <div class='navigation'>
+            <ul>
+                <li><a href='/#examples-and-features'
+                    >Examples &amp; Features</a></li>
+                <li><a href='/#plugins'
+                    >Plugins</a></li>
+                <li><a href='/#browser-extension'
+                    >Browser Extension</a></li>
+                <li><a href='/#download'
+                    >Download &amp; Install</a></li>
+                <li><a href='/docs/'
+                    >API Documentation</a></li>
+                <li><a href='/#learning-course'
+                    >Learning Course</a></li>
+                <li><a href='/#support'
+                    >Support</a></li>
+                <li><a href='/#development'
+                    >Development</a></li>
+                <li><a href='/#license'
+                    >License</a></li>
+            </ul>
+        </div>
+
+        <h2>
+    example: integrating with ZoomHub (formerly zoom.it) tiles
+</h2>
+<p>
+    <a href="https://zoomhub.net">ZoomHub</a>, formerly
+    <a href="https://zoom.it">zoom.it</a>, provides a simple service-based way
+    of loading images and serving tiles.  The ZoomHub service is based on the
+    DZI format, and all old zoom.it images keep working.
+</p>
+<p>
+    OpenSeadragon can render the DZI tiles and provide you all the features
+    you can only get with OpenSeadragon.
+</p>
+<p>
+    To get started:
+</p>
+<ol class="for-examples">
+    <li>Upload your image or PDF at <a href="https://zoomhub.net">https://zoomhub.net</a>, or paste a link to one.</li>
+    <li>You can then get the info you need about the resulting image by going to<br><tt>https://api.zoomhub.net/v2/assets/&lt;YOUR_IMAGE_ID&gt;</tt>.
+        Its <tt>image.dzi</tt> has the DZI&rsquo;s URL, size, tile size, overlap and format.</li>
+    <li>See below for how to format that information for OpenSeadragon.</li>
+</ol>
+<p>For more advanced use, see the <a href="https://zoomhub.net/docs/api">ZoomHub API</a>.</p>
+
+<div class="description">
+    <h3>Pulling Tiles From ZoomHub</h3>
+    <p>
+        If you are pulling image tiles from ZoomHub, please respect the
+        copyright of the image creator and the policies of the ZoomHub
+        service.
+    </p>
+</div>
+<div class="demoarea">
+    <div class="demoheading">
+        Example Inline Configuration for Rendering DZIs Hosted at ZoomHub
+    </div>
+    <div id="example-zoomhub-tilesource" 
+         class="openseadragon">
+        <script type="text/javascript">
+            OpenSeadragon({
+                id:            "example-zoomhub-tilesource",
+                prefixUrl:     "/openseadragon/images/",
+                crossOriginPolicy: "anonymous",
+                tileSources:   [{ 
+                    Image:  {
+                        xmlns: "http://schemas.microsoft.com/deepzoom/2009",
+                        Url: "https://cache.zoomhub.net/content/WwI0_files/",
+                        TileSize: "254", 
+                        Overlap: "1", 
+                        Format: "jpg", 
+                        Size: { 
+                            Width: "5816",
+                            Height: "3961"
+                        }
+                    }
+                }]
+            });
+        </script>
+        <noscript>
+            <p>OpenSeadragon is not available unless JavaScript is enabled.</p>
+            <img src='/example-images/highsmith/01967v.jpg'
+                 height='600'/>
+        </noscript>
+    </div>
+    
+    <p>
+        Configuration is done via the <code>tileSources</code> option
+        (or programmatically).  Given inline, OpenSeadragon need not fetch
+        the DZI before it can show the image.  The <code>Url</code> is the
+        DZI&rsquo;s own with <code>_files/</code> in place of
+        <code>.dzi</code>.  The tiles come from another domain, so set
+        <code>crossOriginPolicy</code> as well: ZoomHub serves them with the
+        CORS headers the WebGL drawer needs.
+    </p>
+<pre>
+OpenSeadragon({
+    ...
+    crossOriginPolicy: "anonymous",
+    tileSources:   [{ 
+        Image:  {
+            xmlns: "http://schemas.microsoft.com/deepzoom/2009",
+            Url: "https://cache.zoomhub.net/content/WwI0_files/",
+            TileSize: "254", 
+            Overlap: "1", 
+            Format: "jpg", 
+            Size: { 
+                Width: "5816",
+                Height: "3961"
+            }
+        }
+    }]
+    ...
+});</pre>
+</div>
+
+
+        <ul class="footer">
+            <li><a href='/#examples-and-features'
+                >Examples &amp; Features</a></li>
+            <li><a href='/#plugins'
+                >Plugins</a></li>
+             <li><a href='/#browser-extension'
+                    >Browser Extension</a></li>
+            <li><a href='/#download'
+                >Download &amp; Install</a></li>
+            <li><a href='/docs/'
+                >API Documentation</a></li>
+            <li><a href='/#support'
+                >Support</a></li>
+            <li><a href='/#development'
+                >Development</a></li>
+            <li><a href='/license/'
+                >License</a></li>
+        </ul>
+    </div>
+
+</body>
+</html>
